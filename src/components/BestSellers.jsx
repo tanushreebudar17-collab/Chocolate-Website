@@ -1,5 +1,9 @@
-import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+
 function BestSellers() {
+  const { addToCart } = useContext(CartContext);
+
   const products = [
     {
       id: 1,
@@ -30,10 +34,11 @@ function BestSellers() {
         "https://www.lalschocolates.com/cdn/shop/files/Xmassignaturehamper.png?v=1732602123",
     },
   ];
-const navigate = useNavigate();
+
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-8">
+
         <div className="text-center mb-16">
           <h2 className="text-5xl font-bold text-[#2B1B17]">
             Best Sellers
@@ -66,16 +71,18 @@ const navigate = useNavigate();
                   {item.price}
                 </p>
 
-               <button
-  onClick={() => navigate("/product")}
-  className="mt-auto w-full bg-[#2B1B17] text-white py-3 rounded-full hover:bg-[#4E342E] transition"
->
-  Add to Cart
-</button>
+                <button
+                  onClick={() => addToCart(item)}
+                  className="mt-auto w-full bg-[#2B1B17] text-white py-3 rounded-full hover:bg-[#4E342E] transition"
+                >
+                  Add to Cart
+                </button>
+
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

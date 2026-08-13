@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import Wishlist from "./pages/Wishlist";
@@ -14,12 +15,9 @@ function App() {
 
         <Route path="/shop" element={<Shop />} />
 
-         <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/wishlist" element={<Wishlist />} />
 
-         <Route path="/product" element={<Product />} />
-
-         
-
+        <Route path="/product/:id" element={<Product />} />
 
       </Routes>
 
